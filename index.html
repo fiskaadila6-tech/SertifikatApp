@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sertifikat Digital UIN</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+</head>
+<body>
+  <main class="wadah">
+    <h1>Sertifikat Digital UIN</h1>
+    <p class="subjudul">Terbitkan dan verifikasi sertifikat di blockchain. Asli, transparan, dan sulit dipalsukan.</p>
+
+    <div class="dompet">
+      <button id="btnRabby" class="btn-dompet rabby">🐰 Hubungkan Rabby Wallet</button>
+      <button id="btnMetamask" class="btn-dompet metamask">🦊 Hubungkan MetaMask</button>
+    </div>
+    <p id="infoAkun" class="info-akun"></p>
+    <p id="infoPeran" class="info-peran"></p>
+
+    <!-- Cek keaslian: terbuka untuk semua pengguna -->
+    <section id="bagianCek" class="panel" hidden>
+      <h2>Cek Keaslian Sertifikat</h2>
+      <div class="baris">
+        <input type="number" id="inputCek" placeholder="Nomor sertifikat" min="0" step="1">
+        <button id="btnCek" class="btn-biru">Cek</button>
+      </div>
+      <div id="hasilCek"></div>
+    </section>
+
+    <!-- Panel admin -->
+    <section id="bagianAdmin" class="panel admin" hidden>
+      <h2>Panel Admin: Kelola Penerbit</h2>
+      <input type="text" id="inputPenerbit" placeholder="Alamat dompet penerbit (0x...)">
+      <div class="baris">
+        <button id="btnTambahPenerbit" class="btn-hijau">Tambah Penerbit</button>
+        <button id="btnHapusPenerbit" class="btn-merah">Hapus Penerbit</button>
+      </div>
+    </section>
+
+    <!-- Panel penerbit -->
+    <section id="bagianTerbit" class="panel" hidden>
+      <h2 id="judulForm">Terbitkan Sertifikat Baru</h2>
+      <input type="text" id="inputPemilik" placeholder="Alamat dompet penerima (0x...)">
+      <input type="text" id="inputNama" placeholder="Nama penerima" maxlength="80">
+      <input type="text" id="inputJudul" placeholder="Judul sertifikat, misal: Peserta Workshop Blockchain" maxlength="120">
+      <div class="baris">
+        <button id="btnSimpan" class="btn-hijau">Terbitkan Sertifikat</button>
+        <button id="btnBatal" class="sekunder" hidden>Batal</button>
+      </div>
+    </section>
+
+    <section id="bagianDaftar" hidden>
+      <div class="judul-daftar">
+        <h2>Sertifikat Terkait Anda</h2>
+        <button id="btnMuat" class="sekunder">Muat Ulang</button>
+      </div>
+      <div id="daftarSertifikat" class="grid"></div>
+      <p id="kosong" class="redup tengah" hidden>Belum ada sertifikat yang terkait dengan akun Anda.</p>
+    </section>
+
+    <div id="pesan" class="pesan">Silakan hubungkan dompet Anda untuk memulai.</div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
